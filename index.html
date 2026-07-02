@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7A1F3D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Wedding Ready</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128141;</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --berry:#7A1F3D; --rose:#C2185B; --blush:#F8E9EE; --light:#FDF6F8;
+  --gold:#B8893B; --goldl:#F6EEDD; --ink:#2B2431; --gray:#8A7E86;
+  --line:#EAD3DC; --white:#fff;
+  --disp:'Playfair Display', Georgia, serif;
+  --sans:'Poppins', -apple-system, sans-serif;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;background:var(--light);color:var(--ink);
+  font-family:var(--sans); font-size:15px; line-height:1.45;}
+button{font-family:var(--sans);border:none;background:none;cursor:pointer;padding:0;color:inherit;}
+input{font-family:var(--sans);}
+#app{max-width:480px;margin:0 auto;padding:0 16px calc(84px + env(safe-area-inset-bottom));}
+.hero{background:linear-gradient(160deg,#7A1F3D 0%,#9C2A50 70%,#C2185B 130%);
+  color:#fff;margin:0 -16px;padding:26px 22px 22px;border-radius:0 0 26px 26px;
+  text-align:center;}
+.kick{font-size:10px;font-weight:600;letter-spacing:2.5px;color:#E8C48A;text-transform:uppercase;}
+.hero h1{font-family:var(--disp);font-weight:700;font-size:30px;margin:4px 0 0;}
+.hero .sub{font-family:var(--disp);font-style:italic;font-size:14px;color:var(--blush);margin-top:2px;}
+.count{font-family:var(--disp);font-weight:700;font-size:64px;line-height:1;margin-top:10px;}
+.count small{display:block;font-family:var(--sans);font-weight:500;font-size:11px;
+  letter-spacing:2px;color:var(--blush);margin-top:4px;text-transform:uppercase;}
+h2{font-family:var(--disp);font-weight:700;font-size:21px;color:var(--berry);margin:22px 0 8px;}
+h3{font-size:13px;font-weight:600;color:var(--berry);margin:16px 0 8px;}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0;
+  box-shadow:0 1px 4px rgba(122,31,61,.05);}
+.muted{color:var(--gray);font-size:12px;}
+.pill{display:inline-block;background:var(--blush);color:var(--berry);font-size:11px;font-weight:600;
+  padding:4px 10px;border-radius:99px;}
+.btn{display:block;width:100%;text-align:center;background:var(--berry);color:#fff;font-weight:600;
+  font-size:15px;padding:14px;border-radius:14px;transition:transform .08s;}
+.btn:active{transform:scale(.98);}
+.btn.gold{background:var(--gold);} .btn.ghost{background:var(--blush);color:var(--berry);}
+.btn.done{background:var(--gold);}
+.row{display:flex;gap:10px;align-items:center;}
+.grow{flex:1;}
+/* progress bars */
+.bar{height:10px;background:var(--blush);border-radius:99px;overflow:hidden;margin-top:5px;}
+.bar i{display:block;height:100%;background:var(--rose);border-radius:99px;width:0;transition:width .4s;}
+.bar.gold i{background:var(--gold);}
+.bar.over i{background:#a94b4b;}
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
+  display:flex;max-width:480px;margin:0 auto;padding:6px 0 calc(6px + env(safe-area-inset-bottom));
+  border-radius:18px 18px 0 0;box-shadow:0 -4px 16px rgba(122,31,61,.08);z-index:20;}
+nav button{flex:1;text-align:center;font-size:10.5px;font-weight:600;color:var(--gray);padding:6px 0 2px;}
+nav button .ic{display:block;font-size:20px;margin-bottom:1px;filter:grayscale(1);opacity:.55;}
+nav button.on{color:var(--berry);}
+nav button.on .ic{filter:none;opacity:1;}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
+.dow{font-size:9px;font-weight:600;color:var(--gray);text-align:center;letter-spacing:1px;}
+.cell{border:1px solid var(--line);border-radius:10px;padding:6px 2px 7px;text-align:center;
+  min-height:56px;transition:background .2s, border-color .2s;position:relative;}
+.cell .d{font-size:10.5px;font-weight:600;}
+.cell .l{font-size:7.3px;line-height:1.25;margin-top:2px;color:var(--gray);}
+.cell.str{background:var(--blush);} .cell.str .d{color:var(--berry);}
+.cell.cardio{background:var(--goldl);} .cell.cardio .d{color:var(--gold);}
+.cell.flow{background:#F4EFF2;} .cell.rest{background:#fff;}
+.cell.wed{background:var(--gold);border-color:var(--gold);}
+.cell.wed .d,.cell.wed .l{color:#fff;font-weight:600;}
+.cell.post{background:var(--blush);} .cell.post .d{color:var(--rose);}
+.cell.ck{background:var(--berry) !important;border-color:var(--berry);}
+.cell.ck .d,.cell.ck .l{color:#fff;}
+.cell.ck::after{content:"\2713";position:absolute;right:4px;top:3px;color:#E8C48A;font-size:10px;font-weight:700;}
+.cell.today{outline:2px solid var(--rose);outline-offset:1px;}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin:10px 2px 0;font-size:10.5px;color:var(--gray);}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;}
+/* train */
+.tabs{display:flex;gap:8px;margin:14px 0 4px;}
+.tabs button{flex:1;padding:10px;border-radius:12px;background:#fff;border:1px solid var(--line);
+  font-weight:600;font-size:13px;color:var(--gray);}
+.tabs button.on{background:var(--berry);color:#fff;border-color:var(--berry);}
+.ex{border-bottom:1px solid var(--line);padding:12px 0;}
+.ex:last-child{border-bottom:none;}
+.ex .n{font-weight:600;font-size:14px;}
+.ex .b{color:var(--rose);font-size:11.5px;margin-top:1px;}
+.ex .c{color:var(--gray);font-size:11px;font-style:italic;margin-top:1px;}
+.meta{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap;}
+.chip{font-size:10.5px;font-weight:600;background:var(--light);border:1px solid var(--line);
+  color:var(--berry);padding:3px 9px;border-radius:99px;}
+.chip.t{background:var(--goldl);border-color:#E9D7B4;color:var(--gold);}
+.logrow{display:flex;gap:8px;margin-top:9px;align-items:center;}
+.logrow label{font-size:11px;font-weight:600;color:var(--berry);white-space:nowrap;}
+.logrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px 10px;
+  font-size:14px;background:var(--light);}
+.hist{font-size:10px;color:var(--gray);margin-top:5px;}
+/* eat */
+.datebar{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 2px;}
+.datebar button{font-size:20px;color:var(--berry);padding:2px 10px;}
+.datebar span{font-weight:600;font-size:14px;color:var(--berry);}
+.search{width:100%;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;
+  background:#fff;margin-top:10px;}
+.cats{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;-webkit-overflow-scrolling:touch;}
+.cats button{white-space:nowrap;font-size:11.5px;font-weight:600;padding:6px 12px;border-radius:99px;
+  background:#fff;border:1px solid var(--line);color:var(--gray);}
+.cats button.on{background:var(--rose);border-color:var(--rose);color:#fff;}
+.food{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);}
+.food:last-child{border-bottom:none;}
+.food .fn{font-size:13.5px;font-weight:500;}
+.food .fs{font-size:10.5px;color:var(--gray);}
+.food .add{background:var(--blush);color:var(--berry);font-size:19px;font-weight:600;width:34px;height:34px;
+  border-radius:99px;flex:none;line-height:34px;text-align:center;}
+.entry .qty{display:flex;align-items:center;gap:8px;}
+.entry .qty button{width:26px;height:26px;border-radius:99px;background:var(--light);border:1px solid var(--line);
+  font-size:15px;color:var(--berry);line-height:1;}
+.entry .del{color:var(--gray);font-size:15px;padding:4px 6px;}
+.recents{display:flex;gap:6px;overflow-x:auto;padding:6px 0;}
+.recents button{white-space:nowrap;font-size:11px;font-weight:600;background:var(--goldl);color:var(--gold);
+  padding:6px 11px;border-radius:99px;border:1px solid #E9D7B4;}
+.goalrow{display:flex;gap:10px;margin-top:8px;}
+.goalrow input{flex:1;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:14px;text-align:center;}
+/* timer */
+#tmask{position:fixed;inset:0;background:rgba(43,36,49,.5);display:none;z-index:40;}
+#timer{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:#fff;z-index:41;
+  border-radius:24px 24px 0 0;padding:22px 22px calc(26px + env(safe-area-inset-bottom));display:none;
+  box-shadow:0 -8px 30px rgba(122,31,61,.25);text-align:center;}
+#timer.show,#tmask.show{display:block;}
+#tdisp{font-family:var(--disp);font-weight:700;font-size:66px;color:var(--berry);line-height:1;margin:8px 0 4px;}
+#timer.zero #tdisp{color:var(--rose);animation:pulse .5s ease 4;}
+@keyframes pulse{50%{transform:scale(1.08);}}
+.presets{display:flex;gap:7px;justify-content:center;margin:10px 0 14px;flex-wrap:wrap;}
+.presets button{font-size:12px;font-weight:600;background:var(--light);border:1px solid var(--line);
+  color:var(--berry);padding:8px 13px;border-radius:99px;}
+.presets button.on{background:var(--berry);color:#fff;border-color:var(--berry);}
+.trow{display:flex;gap:10px;}
+.trow .btn{flex:1;}
+.fab{position:fixed;right:calc(50% - 224px);bottom:calc(92px + env(safe-area-inset-bottom));width:52px;height:52px;
+  border-radius:99px;background:var(--gold);color:#fff;font-size:22px;box-shadow:0 4px 14px rgba(184,137,59,.4);z-index:19;}
+@media (max-width:512px){.fab{right:16px;}}
+.mantra{font-family:var(--disp);font-style:italic;text-align:center;color:var(--rose);font-size:14.5px;margin:20px 0 6px;}
+.dots{display:flex;gap:6px;margin-top:8px;}
+.dots i{width:12px;height:12px;border-radius:99px;background:var(--blush);border:1px solid var(--line);}
+.dots i.on{background:var(--berry);border-color:var(--berry);}
+.empty{text-align:center;color:var(--gray);font-size:12.5px;padding:14px 0;}
+.savenote{font-size:10px;color:var(--gray);text-align:center;margin-top:14px;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<button class="fab" id="fab" title="Rest timer">&#9201;</button>
+<nav>
+  <button data-tab="today" class="on"><span class="ic">&#10024;</span>Today</button>
+  <button data-tab="plan"><span class="ic">&#128197;</span>Plan</button>
+  <button data-tab="train"><span class="ic">&#128170;</span>Train</button>
+  <button data-tab="eat"><span class="ic">&#127827;</span>Eat</button>
+</nav>
+<div id="tmask"></div>
+<div id="timer">
+  <div class="kick" style="color:var(--gold)">Rest Timer</div>
+  <div id="tdisp">1:30</div>
+  <div class="presets" id="tpresets"></div>
+  <div class="trow">
+    <button class="btn" id="tstart">Start</button>
+    <button class="btn ghost" id="treset">Reset</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ============ storage (dual-layer: localStorage -> memory) ============ */
+var KEY="wr_v1";
+var S={checks:{},logs:{},food:{},custom:[],recents:[],goals:{cal:1600,pro:110}};
+(function(){try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);for(var k in S)if(d[k]!==undefined)S[k]=d[k];}}catch(e){}})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ============ schedule ============ */
+var START=new Date(2026,6,6); // Mon Jul 6 2026
+var WEDDING=new Date(2026,7,15);
+var WEEKPLAN=[["Strength A","str"],["Run / Ride","cardio"],["Strength B","str"],
+  ["Pilates / Yoga","flow"],["Strength C","str"],["Long Run / Ride","cardio"],["Rest","rest"]];
+var TAPER=[["Light Day A","str"],["Gentle Pilates","flow"],["Easy 20\u201330 min","cardio"],
+  ["Mobility + Hydrate","flow"],["Rest & Early Night","rest"],["THE BIG DAY","wed"],["Just Married!","post"]];
+var MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+var DAYS=[];
+for(var i=0;i<42;i++){
+  var d=new Date(START); d.setDate(d.getDate()+i);
+  var wk=Math.floor(i/7), dow=i%7;
+  var p=(wk===5)?TAPER[dow]:WEEKPLAN[dow];
+  DAYS.push({iso:iso(d),date:d,label:p[0],kind:p[1],wk:wk+1});
+}
+function dayFor(isoStr){for(var j=0;j<DAYS.length;j++)if(DAYS[j].iso===isoStr)return DAYS[j];return null;}
+function today(){var t=new Date();t.setHours(0,0,0,0);return t;}
+function curWeek(){var diff=Math.floor((today()-START)/864e5);return Math.min(6,Math.max(1,Math.floor(diff/7)+1));}
+function daysToGo(){return Math.max(0,Math.round((WEDDING-today())/864e5));}
+
+/* ============ workouts ============ */
+function E(n,b,c,t,r,rest){return{n:n,b:b,c:c,t:t,r:r,rest:rest};}
+var WORKOUTS={
+A:{title:"Day A",sub:"Lower Body, Glutes & Arms",ex:[
+ E("Goblet Squat","Shapes your whole lower body \u2014 the move it all builds on","Chest tall, sit down between your hips, knees over toes","3 \u00d7 10\u201312","7",90),
+ E("Hip Thrust (barbell or DB)","The #1 move for a lifted, rounded backside","Ribs down, drive through your heels, squeeze hard at the top","3 \u00d7 10\u201312","8",90),
+ E("DB Reverse Lunge","Evens and tones each leg \u2014 kind to your knees","Step back, drop straight down, push through the front heel","3 \u00d7 10/leg","7\u20138",75),
+ E("Romanian Deadlift","Sculpts the long line down the back of your legs","Soft knees, push hips back, feel the hamstring stretch","3 \u00d7 10\u201312","7",90),
+ E("Banded Hip Abduction","Hits the side-glute for that rounded shape","Keep tension the whole time, lead with your knees","2 \u00d7 15\u201320","8",45),
+ E("Dumbbell Biceps Curl","Adds a soft, pretty shape to the front of your arm","Elbows pinned to your sides, control the way down","3 \u00d7 12","8",60),
+ E("Overhead Triceps Extension","Tightens the back of the arm \u2014 the classic wave zone","Elbows point forward, lower behind your head, full stretch","3 \u00d7 12","8",60),
+ E("Finisher: Calf Raise + Plank","Defined calves and a tight core to tie it together","Calf raise 2 \u00d7 15, then plank 2 \u00d7 40s","\u2014","\u2014",45)]},
+B:{title:"Day B",sub:"Upper Body, Arms, Shoulders & Core",ex:[
+ E("Dumbbell Shoulder Press","Defined shoulders make arms look toned and waists look smaller","Press up and slightly in, don\u2019t flare elbows, ribs down","3 \u00d7 10\u201312","7\u20138",90),
+ E("Push-up (or DB Bench Press)","Chest, arms and core in one graceful move","Body in one straight line, elbows ~45\u00b0, full range","3 \u00d7 8\u201312","7\u20138",75),
+ E("One-Arm Dumbbell Row","Sculpts your back and pulls posture tall and confident","Brace on the bench, pull your elbow to your hip, squeeze","3 \u00d7 10\u201312/arm","8",75),
+ E("Dumbbell Lateral Raise","Caps the shoulder \u2014 the secret to a lean, athletic look","Lead with your elbows, pinky slightly up, control it down","3 \u00d7 12\u201315","8",60),
+ E("Dumbbell Hammer Curl","Shapes the arm and forearm from every angle","Neutral grip (palms face in), keep your upper arm still","3 \u00d7 12","8",60),
+ E("Bench Dip or Band Pushdown","Direct back-of-arm work \u2014 sleeveless-ready triceps","Elbows tucked, lower under control, full lockout","3 \u00d7 12\u201315","8",60),
+ E("Band Face Pull","Opens your chest and stands you up straight","Pull toward your forehead, elbows high","2 \u00d7 15","8",45),
+ E("Core: Dead Bug + Side Plank","Cinches the waist and steadies everything else","Dead bug 3 \u00d7 10/side, side plank 2 \u00d7 20\u201330s/side","\u2014","\u2014",45)]},
+C:{title:"Day C",sub:"Total-Body Athletic + Burn",ex:[
+ E("Back Squat (or Goblet)","Full lower-body strength and shape, plus a serious burn","Brace your core, sit back and down, drive up strong","3 \u00d7 8\u201310","7\u20138",120),
+ E("DB Bench Press (or Push-up)","Tones the chest and arms, supports better posture","Shoulder blades back, control down, press up powerfully","3 \u00d7 10","7\u20138",90),
+ E("Bulgarian Split Squat","The glute-and-quad sculptor \u2014 balance from your Pilates","Rear foot on the bench, drop straight down","3 \u00d7 8\u201310/leg","8",90),
+ E("Band-Assisted Pull-up (or Row)","Builds the subtle V that makes your waist look smaller","Full stretch at the bottom, lead with your elbows up","3 \u00d7 8\u201312","8",90),
+ E("Kettlebell Swing","Powerful glutes and a big calorie burn in minutes","Hinge and snap your hips \u2014 it\u2019s not a squat","3 \u00d7 15","8",75),
+ E("Superset: Curl + Triceps Ext.","Two moves, no rest \u2014 max arm pump, minimum time","Back to back, minimal rest between the two","2 \u00d7 12 each","8",60),
+ E("Core: Hollow Hold + Bird Dog","A strong, stable center that shows in every photo","Hollow hold 3 \u00d7 20\u201330s, bird dog 3 \u00d7 10/side","\u2014","\u2014",45)]}
+};
+
+/* ============ food bank: [cat, name \u00b7 serving, cal, protein] ============ */
+var CATS={all:"All",p:"Protein",c:"Carbs",f:"Fruit & Veg",d:"Dairy",m:"Meals",s:"Snacks",k:"Drinks",o:"Fats & Extras"};
+var BANK=[
+["p","Chicken breast \u00b7 4 oz",190,35],["p","Chicken thigh \u00b7 4 oz",230,28],["p","Rotisserie chicken \u00b7 4 oz",210,30],
+["p","Grilled chicken strips \u00b7 3 oz",110,23],["p","Ground turkey 93% \u00b7 4 oz",170,22],["p","Ground beef 90% \u00b7 4 oz",200,23],
+["p","Sirloin steak \u00b7 4 oz",210,31],["p","Pork tenderloin \u00b7 4 oz",140,26],["p","Pork chop \u00b7 4 oz",230,26],
+["p","Salmon \u00b7 4 oz",230,25],["p","Tuna pouch \u00b7 2.6 oz",80,17],["p","Canned tuna in water \u00b7 1 can",120,26],
+["p","Shrimp \u00b7 4 oz",110,24],["p","Tilapia \u00b7 4 oz",110,23],["p","Cod \u00b7 4 oz",90,20],
+["p","Deli turkey \u00b7 3 oz",90,18],["p","Ham slices \u00b7 3 oz",100,15],["p","Bacon \u00b7 2 slices",90,6],
+["p","Breakfast sausage \u00b7 2 links",170,9],["p","Egg \u00b7 1 large",70,6],["p","Eggs \u00b7 2 large",140,12],
+["p","Egg whites \u00b7 1/2 cup",60,13],["p","Hard-boiled egg \u00b7 1",70,6],["p","Tofu firm \u00b7 1/2 block",180,20],
+["p","Tempeh \u00b7 3 oz",160,17],["p","Black beans \u00b7 1/2 cup",110,7],["p","Chickpeas \u00b7 1/2 cup",130,7],
+["p","Lentils \u00b7 1/2 cup",115,9],["p","Protein shake \u00b7 1 scoop",120,25],["p","Protein bar \u00b7 1",200,20],
+["p","Beef jerky \u00b7 1 oz",80,13],["p","Turkey burger patty \u00b7 1",190,22],["p","Veggie burger patty \u00b7 1",130,12],
+["d","Greek yogurt plain \u00b7 1 cup",130,20],["d","Greek yogurt flavored \u00b7 1 cup",150,15],["d","Skyr \u00b7 1 cup",140,23],
+["d","Cottage cheese \u00b7 1 cup",180,25],["d","Regular yogurt \u00b7 1 cup",150,8],["d","Milk 2% \u00b7 1 cup",120,8],
+["d","Whole milk \u00b7 1 cup",150,8],["d","Almond milk \u00b7 1 cup",35,1],["d","Oat milk \u00b7 1 cup",120,3],
+["d","Cheddar \u00b7 1 oz",115,7],["d","Mozzarella \u00b7 1 oz",85,6],["d","String cheese \u00b7 1",80,7],
+["d","Feta \u00b7 1/4 cup",100,5],["d","Parmesan \u00b7 2 tbsp",45,4],["d","Cheese slice \u00b7 1",80,5],
+["d","Cream cheese \u00b7 1 tbsp",50,1],["d","Half & half \u00b7 2 tbsp",40,1],
+["c","White rice cooked \u00b7 1 cup",205,4],["c","Brown rice cooked \u00b7 1 cup",215,5],["c","Quinoa cooked \u00b7 1 cup",220,8],
+["c","Pasta cooked \u00b7 1 cup",220,8],["c","Whole wheat bread \u00b7 1 slice",80,4],["c","Sourdough \u00b7 1 slice",120,4],
+["c","Bagel \u00b7 1",280,10],["c","English muffin \u00b7 1",130,5],["c","Flour tortilla \u00b7 1 large",140,4],
+["c","Corn tortillas \u00b7 2",100,2],["c","Oatmeal dry \u00b7 1/2 cup",150,5],["c","Granola \u00b7 1/4 cup",130,3],
+["c","Cereal \u00b7 1 cup",150,3],["c","Sweet potato \u00b7 1 medium",110,2],["c","Baked potato \u00b7 1 medium",160,4],
+["c","Couscous cooked \u00b7 1 cup",175,6],["c","Pancake \u00b7 1",90,2],["c","Waffle \u00b7 1",100,2],
+["c","Rice cake \u00b7 1",35,1],["c","Crackers \u00b7 5",80,1],["c","Naan \u00b7 1/2 piece",130,4],
+["f","Apple \u00b7 1 medium",95,0],["f","Banana \u00b7 1 medium",105,1],["f","Orange \u00b7 1",60,1],
+["f","Mixed berries \u00b7 1 cup",70,1],["f","Strawberries \u00b7 1 cup",50,1],["f","Blueberries \u00b7 1 cup",85,1],
+["f","Grapes \u00b7 1 cup",60,1],["f","Watermelon \u00b7 1 cup",45,1],["f","Pineapple \u00b7 1 cup",80,1],
+["f","Mango \u00b7 1 cup",100,1],["f","Peach \u00b7 1",60,1],["f","Pear \u00b7 1",100,1],
+["f","Avocado \u00b7 1/2",120,1],["f","Salad greens \u00b7 2 cups",15,1],["f","Broccoli \u00b7 1 cup",30,3],
+["f","Carrots \u00b7 1 cup",50,1],["f","Cucumber \u00b7 1/2",15,1],["f","Bell pepper \u00b7 1",25,1],
+["f","Tomato \u00b7 1",25,1],["f","Green beans \u00b7 1 cup",35,2],["f","Asparagus \u00b7 1 cup",27,3],
+["f","Corn \u00b7 1 ear",90,3],["f","Peas \u00b7 1/2 cup",60,4],["f","Edamame \u00b7 1 cup",190,17],
+["f","Zucchini \u00b7 1 cup",20,1],["f","Cauliflower \u00b7 1 cup",25,2],["f","Mushrooms \u00b7 1 cup",15,2],
+["m","Turkey sandwich",350,20],["m","PB&J sandwich",380,12],["m","Grilled cheese",400,12],
+["m","Chicken burrito bowl",650,40],["m","Burrito",800,35],["m","Taco \u00b7 1",210,9],
+["m","Quesadilla",500,22],["m","2-egg omelet with cheese",280,18],["m","Avocado toast",290,8],
+["m","Chicken Caesar salad",450,35],["m","Cobb salad",500,35],["m","Poke bowl",550,35],
+["m","Sushi roll \u00b7 8 pc",300,9],["m","Cheese pizza \u00b7 1 slice",285,12],["m","Pepperoni pizza \u00b7 1 slice",310,13],
+["m","Hamburger",550,30],["m","Cheeseburger",650,33],["m","Grilled chicken sandwich",430,32],
+["m","Fries \u00b7 small",320,4],["m","Chicken nuggets \u00b7 6",280,13],["m","Pad thai \u00b7 1.5 cups",600,20],
+["m","Fried rice \u00b7 1 cup",330,10],["m","Spaghetti + meat sauce \u00b7 1.5 cups",450,22],["m","Mac & cheese \u00b7 1 cup",350,12],
+["m","Chicken noodle soup \u00b7 1 cup",120,8],["m","Chili \u00b7 1 cup",290,22],["m","Ramen \u00b7 1 pack",380,9],
+["m","Tuna salad \u00b7 1/2 cup",190,16],["m","Chicken salad \u00b7 1/2 cup",210,16],["m","Yogurt parfait",300,12],
+["m","Protein smoothie \u00b7 16 oz",300,25],["m","Fruit smoothie \u00b7 16 oz",280,6],["m","Acai bowl",400,8],
+["s","Potato chips \u00b7 1 oz",150,2],["s","Tortilla chips \u00b7 1 oz",140,2],["s","Pretzels \u00b7 1 oz",110,3],
+["s","Popcorn \u00b7 3 cups",90,3],["s","Granola bar \u00b7 1",140,3],["s","Trail mix \u00b7 1/4 cup",170,5],
+["s","Cookie \u00b7 1",80,1],["s","Brownie \u00b7 1",230,3],["s","Ice cream \u00b7 1/2 cup",140,2],
+["s","Frozen yogurt \u00b7 1/2 cup",110,3],["s","Dark chocolate \u00b7 2 squares",100,1],["s","Candy \u00b7 fun size",80,0],
+["s","Donut \u00b7 1",250,4],["s","Muffin \u00b7 1",380,6],["s","Croissant \u00b7 1",270,5],
+["s","Cake \u00b7 1 slice",350,4],["s","Cupcake \u00b7 1",300,3],["s","Pita chips \u00b7 1 oz",130,3],
+["s","Cheese & crackers",200,7],["s","Hummus \u00b7 2 tbsp",70,2],["s","Guacamole \u00b7 2 tbsp",50,1],
+["k","Black coffee",5,0],["k","Latte \u00b7 12 oz",150,8],["k","Oat milk latte \u00b7 12 oz",160,4],
+["k","Cappuccino \u00b7 8 oz",80,4],["k","Iced coffee + cream",60,1],["k","Orange juice \u00b7 8 oz",110,2],
+["k","Soda \u00b7 12 oz",140,0],["k","Diet soda \u00b7 12 oz",0,0],["k","Sparkling water",0,0],
+["k","Wine \u00b7 5 oz glass",120,0],["k","Beer \u00b7 12 oz",150,2],["k","Light beer \u00b7 12 oz",100,1],
+["k","Cocktail / margarita",250,0],["k","Kombucha \u00b7 8 oz",50,0],["k","Sports drink \u00b7 12 oz",80,0],
+["k","Sweet tea \u00b7 12 oz",90,0],["k","Hot chocolate \u00b7 8 oz",190,6],
+["o","Olive oil \u00b7 1 tbsp",120,0],["o","Butter \u00b7 1 tbsp",100,0],["o","Peanut butter \u00b7 2 tbsp",190,8],
+["o","Almond butter \u00b7 2 tbsp",190,7],["o","Almonds \u00b7 1 oz",165,6],["o","Walnuts \u00b7 1 oz",185,4],
+["o","Cashews \u00b7 1 oz",160,5],["o","Mixed nuts \u00b7 1 oz",170,6],["o","Chia seeds \u00b7 1 tbsp",60,2],
+["o","Ranch \u00b7 2 tbsp",130,0],["o","Vinaigrette \u00b7 2 tbsp",90,0],["o","Mayo \u00b7 1 tbsp",90,0],
+["o","Ketchup \u00b7 1 tbsp",20,0],["o","Salsa \u00b7 2 tbsp",10,0],["o","Honey \u00b7 1 tbsp",60,0],
+["o","Maple syrup \u00b7 1 tbsp",50,0],["o","Jam \u00b7 1 tbsp",50,0],["o","BBQ sauce \u00b7 2 tbsp",50,0]
+];
+function allFoods(){
+  var cust=S.custom.map(function(x){return["\u2605",x.n,x.cal,x.pro];});
+  return cust.concat(BANK);
+}
+
+/* ============ ui state ============ */
+var UI={tab:"today",day:"A",eatOff:0,cat:"all",q:"",editGoals:false,addOpen:false};
+var app=document.getElementById("app");
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function fmtDate(d){return MON[d.getMonth()]+" "+d.getDate();}
+
+/* ============ renders ============ */
+function render(){
+  if(UI.tab==="today")renderToday();
+  else if(UI.tab==="plan")renderPlan();
+  else if(UI.tab==="train")renderTrain();
+  else renderEat();
+  document.querySelectorAll("nav button").forEach(function(b){
+    b.classList.toggle("on",b.dataset.tab===UI.tab);});
+}
+
+function macroBars(isoStr){
+  var list=S.food[isoStr]||[];
+  var cal=0,pro=0;
+  list.forEach(function(e){cal+=e.cal*e.q;pro+=e.pro*e.q;});
+  cal=Math.round(cal);pro=Math.round(pro);
+  var cp=Math.min(100,cal/S.goals.cal*100),pp=Math.min(100,pro/S.goals.pro*100);
+  return {cal:cal,pro:pro,html:
+   '<div class="row" style="justify-content:space-between"><span style="font-size:12px;font-weight:600">Calories</span><span class="muted">'+cal+' / '+S.goals.cal+'</span></div>'+
+   '<div class="bar'+(cal>S.goals.cal*1.1?" over":"")+'"><i style="width:'+cp+'%"></i></div>'+
+   '<div class="row" style="justify-content:space-between;margin-top:9px"><span style="font-size:12px;font-weight:600">Protein</span><span class="muted">'+pro+' g / '+S.goals.pro+' g</span></div>'+
+   '<div class="bar gold"><i style="width:'+pp+'%"></i></div>'};
+}
+
+function renderToday(){
+  var t=iso(today()), d=dayFor(t), togo=daysToGo();
+  var done=0;DAYS.forEach(function(x){if(S.checks[x.iso])done++;});
+  var wk=curWeek(), wkDays=DAYS.filter(function(x){return x.wk===wk;});
+  var m=macroBars(t);
+  var planCard;
+  if(d){
+    var ck=!!S.checks[d.iso];
+    planCard='<div class="card"><div class="kick" style="color:var(--gold)">Today \u00b7 '+fmtDate(d.date)+' \u00b7 Week '+d.wk+'</div>'+
+     '<div style="font-family:var(--disp);font-weight:700;font-size:24px;color:var(--berry);margin:4px 0 2px">'+esc(d.label)+'</div>'+
+     (d.kind==="str"?'<div class="muted">Open it in Train to log your weights</div>':"")+
+     '<button class="btn'+(ck?" done":"")+'" style="margin-top:12px" onclick="toggleCheck(\''+d.iso+'\')">'+(ck?"Done \u2713 \u2014 tap to undo":"Mark today done")+'</button></div>';
+  } else if(today()<START){
+    planCard='<div class="card"><b>Starts Monday, July 6.</b><div class="muted" style="margin-top:4px">Peek at the Plan tab \u2014 your whole countdown is mapped out.</div></div>';
+  } else {
+    planCard='<div class="card" style="text-align:center"><div style="font-family:var(--disp);font-size:22px;color:var(--gold);font-weight:700">Just married! \ud83d\udc8d</div><div class="muted">The plan is complete. You did it.</div></div>';
+  }
+  app.innerHTML=
+   '<div class="hero"><div class="kick">Your countdown to \u2018I do\u2019</div><h1>Wedding Ready</h1>'+
+   '<div class="sub">strong \u00b7 toned \u00b7 glowing</div>'+
+   '<div class="count">'+togo+'<small>day'+(togo===1?"":"s")+' to go \u00b7 Aug 15</small></div></div>'+
+   planCard+
+   '<div class="card"><h3 style="margin-top:0">This week</h3><div class="dots">'+
+     wkDays.map(function(x){return '<i class="'+(S.checks[x.iso]?"on":"")+'" title="'+x.label+'"></i>';}).join("")+
+   '</div><div class="muted" style="margin-top:8px">'+done+' of 42 days checked so far</div></div>'+
+   '<div class="card"><h3 style="margin-top:0">Today\u2019s fuel</h3>'+m.html+
+   '<button class="btn ghost" style="margin-top:12px" onclick="UI.tab=\'eat\';render()">Log food</button></div>'+
+   '<div class="mantra">\u2014 Every box you check is a promise kept. \u2014</div>'+
+   '<div class="savenote">Saves automatically on this device.</div>';
+}
+
+function renderPlan(){
+  var t=iso(today());
+  var html='<h2>Countdown Calendar</h2><p class="muted" style="margin:0 0 10px">Tap a day to check it off. Swap days within a week whenever life asks.</p>';
+  html+='<div class="cal">'+["M","T","W","T","F","S","S"].map(function(x){return '<div class="dow">'+x+'</div>';}).join("");
+  DAYS.forEach(function(d){
+    var cls="cell "+d.kind+(S.checks[d.iso]?" ck":"")+(d.iso===t?" today":"");
+    html+='<div class="'+cls+'" onclick="toggleCheck(\''+d.iso+'\')"><div class="d">'+fmtDate(d.date)+'</div><div class="l">'+esc(d.label)+'</div></div>';
+  });
+  html+='</div><div class="legend"><span><b style="background:var(--blush)"></b>Strength</span>'+
+   '<span><b style="background:var(--goldl)"></b>Run / ride</span>'+
+   '<span><b style="background:#F4EFF2"></b>Flow & recovery</span>'+
+   '<span><b style="background:var(--berry)"></b>Done</span></div>'+
+   '<div class="mantra">\u2014 Don\u2019t break the chain. \u2014</div>';
+  app.innerHTML=html;
+}
+
+function renderTrain(){
+  var w=WORKOUTS[UI.day], wk=curWeek();
+  var html='<h2>Train</h2><div class="tabs">'+["A","B","C"].map(function(k){
+    return '<button class="'+(UI.day===k?"on":"")+'" onclick="UI.day=\''+k+'\';render()">Day '+k+'</button>';}).join("")+'</div>';
+  html+='<div class="card"><div style="font-family:var(--disp);font-weight:700;font-size:20px;color:var(--berry)">'+w.title+'</div>'+
+   '<div class="muted">'+esc(w.sub)+' \u00b7 logging Week '+wk+'</div>';
+  w.ex.forEach(function(e,i){
+    var logs=(S.logs[UI.day]||{})[i]||{};
+    var val=logs[wk]||"";
+    var hist=[];for(var j=1;j<=6;j++){if(j!==wk&&logs[j])hist.push("W"+j+": "+esc(logs[j]));}
+    html+='<div class="ex"><div class="n">'+esc(e.n)+'</div><div class="b">\u2022 '+esc(e.b)+'</div><div class="c">'+esc(e.c)+'</div>'+
+     '<div class="meta"><span class="chip">'+e.t+'</span><span class="chip">RPE '+e.r+'</span>'+
+     '<span class="chip t" onclick="openTimer('+e.rest+')">\u23f1 rest '+(e.rest>=60?(e.rest/60)+" min":e.rest+"s")+'</span></div>'+
+     '<div class="logrow"><label>W'+wk+' weight \u00d7 reps</label>'+
+     '<input placeholder="e.g. 25 \u00d7 12" value="'+esc(val)+'" oninput="logSet(\''+UI.day+'\','+i+','+wk+',this.value)"></div>'+
+     (hist.length?'<div class="hist">'+hist.join(" \u00b7 ")+'</div>':"")+'</div>';
+  });
+  html+='<button class="btn" style="margin-top:12px" onclick="finishToday()">Finish \u2014 check today off \u2713</button></div>';
+  app.innerHTML=html;
+}
+
+function renderEat(){
+  var d=new Date(today());d.setDate(d.getDate()+UI.eatOff);
+  var dISO=iso(d), m=macroBars(dISO), list=S.food[dISO]||[];
+  var html='<h2>Eat</h2><div class="datebar">'+
+   '<button onclick="UI.eatOff--;render()">\u2039</button><span>'+(UI.eatOff===0?"Today":fmtDate(d))+'</span>'+
+   '<button onclick="UI.eatOff++;render()" '+(UI.eatOff>=0?'style="opacity:.25" disabled':'')+'>\u203a</button></div>';
+  html+='<div class="card">'+m.html+
+   (UI.editGoals?
+    '<div class="goalrow"><input type="number" id="gcal" value="'+S.goals.cal+'" placeholder="Calories"><input type="number" id="gpro" value="'+S.goals.pro+'" placeholder="Protein g"><button class="chip" style="padding:8px 14px" onclick="saveGoals()">Save</button></div>':
+    '<div class="muted" style="margin-top:8px" onclick="UI.editGoals=true;render()">Daily goals: '+S.goals.cal+' cal \u00b7 '+S.goals.pro+'g protein \u00b7 <u>edit</u></div>')+
+   '</div>';
+  // today's entries
+  html+='<div class="card"><h3 style="margin-top:0">Logged</h3>';
+  if(!list.length)html+='<div class="empty">Nothing yet \u2014 add from the bank below.</div>';
+  list.forEach(function(e,i){
+    html+='<div class="food entry"><div class="grow"><div class="fn">'+esc(e.n)+'</div><div class="fs">'+Math.round(e.cal*e.q)+' cal \u00b7 '+Math.round(e.pro*e.q)+'g protein</div></div>'+
+     '<div class="qty"><button onclick="qty(\''+dISO+'\','+i+',-1)">\u2212</button><b>'+e.q+'</b><button onclick="qty(\''+dISO+'\','+i+',1)">+</button></div>'+
+     '<button class="del" onclick="delEntry(\''+dISO+'\','+i+')">\u2715</button></div>';
+  });
+  html+='</div>';
+  // recents
+  if(S.recents.length){
+    html+='<h3>Quick add again</h3><div class="recents">'+S.recents.map(function(n){
+      return '<button onclick="addByName(\''+esc(n).replace(/'/g,"\\'")+'\',\''+dISO+'\')">+ '+esc(n.split(" \u00b7 ")[0])+'</button>';}).join("")+'</div>';
+  }
+  // search + bank
+  html+='<input class="search" placeholder="Search '+BANK.length+'+ foods\u2026" value="'+esc(UI.q)+'" oninput="UI.q=this.value;render();this.focus();this.setSelectionRange(this.value.length,this.value.length)">';
+  html+='<div class="cats">'+Object.keys(CATS).map(function(k){
+    return '<button class="'+(UI.cat===k?"on":"")+'" onclick="UI.cat=\''+k+'\';render()">'+CATS[k]+'</button>';}).join("")+'</div>';
+  var q=UI.q.trim().toLowerCase();
+  var res=allFoods().filter(function(f){
+    if(UI.cat!=="all"&&f[0]!==UI.cat&&!(UI.cat==="p"&&f[0]==="\u2605"))return false;
+    if(q&&f[1].toLowerCase().indexOf(q)<0)return false;return true;}).slice(0,40);
+  html+='<div class="card">';
+  if(!res.length)html+='<div class="empty">No match \u2014 add it as a custom food below.</div>';
+  res.forEach(function(f){
+    var parts=f[1].split(" \u00b7 ");
+    html+='<div class="food"><div class="grow"><div class="fn">'+(f[0]==="\u2605"?"\u2605 ":"")+esc(parts[0])+'</div>'+
+     '<div class="fs">'+esc(parts[1]||"1 serving")+' \u00b7 '+f[2]+' cal \u00b7 '+f[3]+'g protein</div></div>'+
+     '<button class="add" onclick="addFood(\''+esc(f[1]).replace(/'/g,"\\'")+'\','+f[2]+','+f[3]+',\''+dISO+'\')">+</button></div>';
+  });
+  html+='</div>';
+  // custom
+  html+= UI.addOpen?
+   '<div class="card"><h3 style="margin-top:0">New custom food</h3>'+
+   '<input class="search" id="cfn" placeholder="Name (e.g. Mom\u2019s lasagna \u00b7 1 slice)" style="margin-top:0">'+
+   '<div class="goalrow"><input type="number" id="cfc" placeholder="Calories"><input type="number" id="cfp" placeholder="Protein g"></div>'+
+   '<button class="btn gold" style="margin-top:10px" onclick="saveCustom(\''+dISO+'\')">Save & add to today</button></div>':
+   '<button class="btn ghost" onclick="UI.addOpen=true;render()">+ Add a custom food</button>';
+  app.innerHTML=html;
+}
+
+/* ============ actions ============ */
+function toggleCheck(isoStr){S.checks[isoStr]=!S.checks[isoStr];if(!S.checks[isoStr])delete S.checks[isoStr];save();render();}
+function finishToday(){var t=iso(today());S.checks[t]=true;save();UI.tab="today";render();}
+function logSet(day,i,wk,v){S.logs[day]=S.logs[day]||{};S.logs[day][i]=S.logs[day][i]||{};
+  if(v.trim())S.logs[day][i][wk]=v.trim();else delete S.logs[day][i][wk];save();}
+function addFood(name,cal,pro,dISO){S.food[dISO]=S.food[dISO]||[];
+  var list=S.food[dISO],ex=null;
+  for(var i=0;i<list.length;i++)if(list[i].n===name){ex=list[i];break;}
+  if(ex)ex.q++;else list.push({n:name,cal:cal,pro:pro,q:1});
+  S.recents=S.recents.filter(function(n){return n!==name;});S.recents.unshift(name);S.recents=S.recents.slice(0,8);
+  save();render();}
+function addByName(name,dISO){var fs=allFoods();for(var i=0;i<fs.length;i++)if(fs[i][1]===name)return addFood(name,fs[i][2],fs[i][3],dISO);}
+function qty(dISO,i,dq){var e=S.food[dISO][i];e.q+=dq;if(e.q<=0)S.food[dISO].splice(i,1);save();render();}
+function delEntry(dISO,i){S.food[dISO].splice(i,1);save();render();}
+function saveGoals(){var c=parseInt(document.getElementById("gcal").value,10),p=parseInt(document.getElementById("gpro").value,10);
+  if(c>0)S.goals.cal=c;if(p>0)S.goals.pro=p;UI.editGoals=false;save();render();}
+function saveCustom(dISO){var n=document.getElementById("cfn").value.trim(),
+  c=parseInt(document.getElementById("cfc").value,10),p=parseInt(document.getElementById("cfp").value,10)||0;
+  if(!n||!(c>0))return;S.custom.unshift({n:n,cal:c,pro:p});UI.addOpen=false;save();addFood(n,c,p,dISO);}
+
+/* ============ timer ============ */
+var T={left:90,preset:90,run:null};
+var tdisp=document.getElementById("tdisp"),tEl=document.getElementById("timer"),tmask=document.getElementById("tmask");
+var PRESETS=[45,60,75,90,120];
+function tFmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function tPaint(){tdisp.textContent=tFmt(T.left);
+  document.getElementById("tpresets").innerHTML=PRESETS.map(function(p){
+   return '<button class="'+(T.preset===p?"on":"")+'" onclick="tSet('+p+')">'+(p>=60?(p/60)+" min":p+"s")+'</button>';}).join("");
+  document.getElementById("tstart").textContent=T.run?"Pause":"Start";}
+function tSet(p){T.preset=p;T.left=p;stopT();tEl.classList.remove("zero");tPaint();}
+function stopT(){if(T.run){clearInterval(T.run);T.run=null;}}
+function beep(){try{var ctx=new (window.AudioContext||window.webkitAudioContext)();
+  [0,0.25,0.5].forEach(function(t){var o=ctx.createOscillator(),g=ctx.createGain();
+   o.frequency.value=880;o.connect(g);g.connect(ctx.destination);
+   g.gain.setValueAtTime(.001,ctx.currentTime+t);g.gain.exponentialRampToValueAtTime(.3,ctx.currentTime+t+.02);
+   g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+t+.2);
+   o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+.22);});}catch(e){}}
+function openTimer(preset){if(preset)tSet(preset);tEl.classList.add("show");tmask.classList.add("show");tPaint();}
+function closeTimer(){tEl.classList.remove("show");tmask.classList.remove("show");}
+document.getElementById("tstart").onclick=function(){
+  if(T.run){stopT();tPaint();return;}
+  if(T.left<=0)T.left=T.preset;
+  tEl.classList.remove("zero");
+  T.run=setInterval(function(){T.left--;
+    if(T.left<=0){T.left=0;stopT();beep();tEl.classList.add("zero");
+      if(navigator.vibrate)navigator.vibrate([200,100,200]);}
+    tPaint();},1000);
+  tPaint();};
+document.getElementById("treset").onclick=function(){tSet(T.preset);};
+tmask.onclick=closeTimer;
+document.getElementById("fab").onclick=function(){openTimer();};
+
+/* ============ nav ============ */
+document.querySelectorAll("nav button").forEach(function(b){
+  b.onclick=function(){UI.tab=b.dataset.tab;render();window.scrollTo(0,0);};});
+render();
+</script>
+</body>
+</html>
